@@ -146,6 +146,36 @@ aside{position:fixed;left:0;top:0;bottom:0;width:250px;transform:translateX(-100
 .set{grid-template-columns:1fr;gap:8px}}
 @media(max-width:520px){.stats{grid-template-columns:1fr}.mb{grid-template-columns:1fr}kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* icon fix + glass layer */
+.sr>span{position:absolute;left:12px;top:0;height:36px;display:flex;align-items:center;color:var(--mu);pointer-events:none;z-index:1}
+kbd{top:50%;transform:translateY(-50%)}
+.top>*{align-self:center}
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(94,170,123,.16),transparent 62%),radial-gradient(700px 480px at 100% 100%,rgba(139,203,155,.08),transparent 60%),#0B100E}
+aside{background:rgba(16,23,19,.72);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-right-color:rgba(255,255,255,.06)}
+.ni{border-radius:10px}
+.ni[aria-current=page]{background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 2px 0 0 var(--ac)}
+.main{position:relative}
+.top{position:absolute;left:0;right:0;top:0;z-index:15;background:rgba(11,16,14,.58);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border-bottom-color:rgba(255,255,255,.06)}
+#view{padding-top:86px}
+.sr input{height:36px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08);border-radius:11px;padding-left:38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.sr input:focus{background:rgba(255,255,255,.07);box-shadow:0 0 0 3px rgba(94,170,123,.18)}
+.icb{border-radius:11px}.icb:hover{background:rgba(255,255,255,.07)}
+.card{border-radius:14px;border-color:rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012)),rgba(20,28,24,.7);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.18)}
+th{background:rgba(24,33,28,.92);backdrop-filter:blur(8px)}
+tbody tr:hover{background:rgba(255,255,255,.035)}
+.btn{border-radius:10px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.14)}
+.btn.pri{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(94,170,123,.25)}
+.btn.pri:hover:not(:disabled){background:#9bd6aa;border-color:#9bd6aa}
+.fi{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);border-radius:10px}
+.menu{background:rgba(25,35,29,.74);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-color:rgba(255,255,255,.09);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.5)}
+.mi{border-radius:10px}.mi:hover{background:rgba(255,255,255,.07)}
+.ov{background:rgba(5,8,6,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal{background:rgba(20,28,24,.8);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border-color:rgba(255,255,255,.09);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6)}
+.toast{background:rgba(25,35,29,.78);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border-radius:12px;border-color:rgba(255,255,255,.09)}
+.stage{border-radius:12px;border-color:rgba(255,255,255,.08)}
+.badge{backdrop-filter:blur(10px);background:rgba(11,16,14,.55);border-color:rgba(255,255,255,.1)}
+@media(max-width:860px){#view{padding:78px 14px 36px}}
 </style>
 </head>
 <body>
