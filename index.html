@@ -176,10 +176,32 @@ tbody tr:hover{background:rgba(255,255,255,.035)}
 .stage{border-radius:12px;border-color:rgba(255,255,255,.08)}
 .badge{backdrop-filter:blur(10px);background:rgba(11,16,14,.55);border-color:rgba(255,255,255,.1)}
 @media(max-width:860px){#view{padding:78px 14px 36px}}
+.app[hidden]{display:none}
+#toasts{z-index:120}
+:root{--abs:#E5534B}
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(94,170,123,.1),transparent 62%),radial-gradient(700px 480px at 100% 100%,rgba(229,83,75,.05),transparent 60%),#070B09}
+aside{background:rgba(9,14,11,.78)}.top{background:rgba(7,11,9,.62)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)),rgba(13,19,16,.72)}
+.menu{background:rgba(14,20,17,.8)}.modal{background:rgba(12,18,15,.84)}.toast{background:rgba(14,20,17,.84)}
+th{background:rgba(16,23,19,.94)}
+.auth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.72)),radial-gradient(800px 500px at 18% 8%,rgba(94,170,123,.2),transparent 60%),#050807}
+.auth[hidden]{display:none}
+.auth::before,.auth::after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(90px);pointer-events:none}
+.auth::before{background:rgba(94,170,123,.28);left:calc(50% - 400px);top:14%}.auth::after{background:rgba(229,83,75,.16);right:calc(50% - 380px);bottom:10%}
+.acard{position:relative;z-index:1;width:100%;max-width:410px;padding:30px;border-radius:24px;background:rgba(14,20,17,.58);backdrop-filter:blur(32px) saturate(170%);-webkit-backdrop-filter:blur(32px) saturate(170%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 100px rgba(0,0,0,.7);display:grid;gap:16px}
+.acard[data-m=in] .up,.acard[data-m=up] .in{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.35);border-radius:12px;padding:3px}
+.seg button{height:32px;border-radius:9px;color:var(--mu);font-weight:500;transition:.15s}.seg [aria-selected=true]{background:rgba(255,255,255,.1);color:var(--tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.pw{position:relative;margin-top:5px}.pw .fi{margin-top:0;padding-right:40px}.pw .icb{position:absolute;right:3px;top:2px;width:30px;height:30px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mu)}.chk input{accent-color:var(--ac2)}
+.btn.big{height:40px;justify-content:center;width:100%}
+.demo{font-size:12.5px;color:var(--mu);display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.14)}
+code{color:var(--tx);font:12.5px ui-monospace,monospace;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px}
+body[data-role=staff] .adm{display:none!important}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="app" id="app" hidden>
  <aside aria-label="Primary">
   <div class="brand"><span class="logo" id="logo"></span><span class="lbl">Presence</span></div>
   <nav id="nav"></nav>
@@ -193,16 +215,31 @@ tbody tr:hover{background:rgba(255,255,255,.035)}
    <div style="flex:1"></div>
    <div class="pop"><button class="icb" data-act="notif" aria-label="Notifications" aria-expanded="false" id="bell"></button>
     <div class="menu" id="nm" hidden></div></div>
-   <div class="pop"><button class="who" data-act="prof" aria-label="Account menu" aria-expanded="false" style="padding:2px;border-radius:20px"><span class="av" style="--h:150">MI</span></button>
+   <div class="pop"><button class="who" data-act="prof" aria-label="Account menu" aria-expanded="false" style="padding:2px;border-radius:20px"><span class="av" id="pav" style="--h:150">AK</span></button>
     <div class="menu" id="pm" hidden style="width:240px">
-     <div class="mh"><div><b>Dr. Meera Iyer</b><small class="mu" style="display:block">Registrar · Administrator</small></div></div>
-     <button class="mi" data-go="settings" id="m1"></button><button class="mi" data-act="export" id="m2"></button><button class="mi" data-act="reset" id="m3"></button>
+     <div class="mh"><div><b id="pnm"></b><small class="mu" id="prl" style="display:block"></small></div></div>
+     <button class="mi" data-go="settings" id="m1"></button><button class="mi" data-act="export" id="m2"></button><button class="mi adm" data-act="reset" id="m3"></button><button class="mi" data-act="logout" id="m4"></button>
     </div></div>
   </header>
   <main id="view" tabindex="-1"></main>
  </div>
 </div>
 <div id="toasts" aria-live="polite"></div>
+<div class="auth" id="auth" hidden><div class="acard" data-m="in" role="dialog" aria-labelledby="at">
+ <div class="brand" style="padding:0"><span class="logo" id="alogo"></span><span>Presence</span></div>
+ <div><h1 id="at">Welcome back</h1><p class="mu" id="as" style="margin-top:4px">Sign in to manage attendance.</p></div>
+ <div class="seg" role="tablist"><button type="button" role="tab" data-act="tab" data-id="in" aria-selected="true">Sign in</button><button type="button" role="tab" data-act="tab" data-id="up" aria-selected="false">Create account</button></div>
+ <form id="af" novalidate style="display:grid;gap:14px">
+  <label class="f up">Full name<input class="fi" id="an" autocomplete="name"></label>
+  <label class="f">Email<input class="fi" id="ae" type="email" autocomplete="email" placeholder="you@school.edu"></label>
+  <label class="f">Password<div class="pw"><input class="fi" id="ap" type="password" autocomplete="current-password"><button type="button" class="icb" data-act="eye" aria-label="Show or hide password"></button></div></label>
+  <label class="f up">Confirm password<input class="fi" id="ac" type="password" autocomplete="new-password"></label>
+  <label class="chk in"><input type="checkbox" id="ar" checked> Keep me signed in</label>
+  <p class="err" id="aerr" role="alert"></p>
+  <button class="btn pri big" type="submit" id="asub">Sign in</button>
+ </form>
+ <div class="demo in"><span>Demo admin</span><code>akshay@gmail.com</code><code>123</code><button type="button" class="btn sm" data-act="fill">Fill</button></div>
+</div></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const IC={grid:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -214,7 +251,7 @@ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',bell:'<path d
 plus:'<path d="M5 12h14M12 5v14"/>',dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',panel:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
-menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',undo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',undo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dayOff=o=>{const d=new Date();d.setDate(d.getDate()-o);return iso(d)},TODAY=()=>dayOff(0);
@@ -295,14 +332,14 @@ function chart(id,cfg){const c=$('#'+id);if(!c)return;if(!window.Chart){c.parent
 function ci(){if(!window.Chart)return;Chart.defaults.color='#89958D';Chart.defaults.borderColor='#26332B';Chart.defaults.font.family='Inter,system-ui,sans-serif'}
 const leg={position:'bottom',labels:{usePointStyle:true,boxWidth:7,padding:14}};
 const V={
-dashboard:{t:'Overview',h:()=>{const h=new Date().getHours();return`<div class="ph"><div><h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, Meera</h1><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${esc(S.settings.org)}</p></div><div class="acts"><button class="btn" data-act="export">${ic('dl',16)}Export CSV</button><button class="btn pri" data-go="live">${ic('cam',16)}Live attendance</button></div></div>
+dashboard:{t:'Overview',h:()=>{const h=new Date().getHours();return`<div class="ph"><div><h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(me.name.split(' ')[0])}</h1><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${esc(S.settings.org)}</p></div><div class="acts"><button class="btn" data-act="export">${ic('dl',16)}Export CSV</button><button class="btn pri" data-go="live">${ic('cam',16)}Live attendance</button></div></div>
 <div class="stats" id="stats">${statsH()}</div>
 <div class="g2"><div class="card pad"><div class="ch"><h3>Live recognition</h3><span class="mu">Preview</span></div>${stage()}${ctrls()}</div>
 <div class="card pad"><div class="ch"><h3>Weekly attendance</h3><span class="mu">Last 7 days</span></div><div class="cv" style="height:300px"><canvas id="cw" role="img" aria-label="Weekly attendance chart"></canvas></div></div></div>
 <div class="g3"><div class="card pad"><div class="ch"><h3>Today's distribution</h3></div><div class="cv"><canvas id="cd" role="img" aria-label="Attendance distribution chart"></canvas></div></div>
 <div class="card"><div class="ch pad" style="margin:0;padding-bottom:6px"><h3>Recent attendance</h3><button class="btn sm" data-go="records">View all</button></div><div id="recent">${recentH()}</div></div></div>`},
-i:()=>{const w=wk();CH.w=chart('cw',{type:'bar',data:{labels:w.l,datasets:[{label:'Present',data:w.p,backgroundColor:'#8BCB9B'},{label:'Late',data:w.la,backgroundColor:'#D2B06A'},{label:'Absent',data:w.a,backgroundColor:'#C47A72'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true}},plugins:{legend:{...leg,position:'top',align:'end'}}}});
- const c=cnt(TODAY());CH.d=chart('cd',{type:'doughnut',data:{labels:['Present','Late','Absent'],datasets:[{data:[c.p,c.l,c.a],backgroundColor:['#8BCB9B','#D2B06A','#C47A72'],borderColor:'#141C18',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:leg}}})}},
+i:()=>{const w=wk();CH.w=chart('cw',{type:'bar',data:{labels:w.l,datasets:[{label:'Present',data:w.p,backgroundColor:'#8BCB9B'},{label:'Late',data:w.la,backgroundColor:'#D2B06A'},{label:'Absent',data:w.a,backgroundColor:'#E5534B'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true}},plugins:{legend:{...leg,position:'top',align:'end'}}}});
+ const c=cnt(TODAY());CH.d=chart('cd',{type:'doughnut',data:{labels:['Present','Late','Absent'],datasets:[{data:[c.p,c.l,c.a],backgroundColor:['#8BCB9B','#D2B06A','#E5534B'],borderColor:'#141C18',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:leg}}})}},
 live:{t:'Live Attendance',h:()=>`<div class="ph"><div><h1>Live attendance</h1><p>Real-time on-device face recognition. Video and face data never leave this browser.</p></div></div>
 <div class="gl"><div class="card pad">${stage()}${ctrls()}<div id="lstats" style="margin-top:14px">${lstatsH()}</div></div><div id="side" style="display:grid;gap:14px">${sideH()}</div></div>`},
 students:{t:'Students',h:()=>`<div class="ph"><div><h1>Students</h1><p>Manage enrolled students and face samples.</p></div><div class="acts"><button class="btn pri" data-act="add">${ic('plus',16)}Register student</button></div></div>
@@ -316,16 +353,16 @@ reports:{t:'Reports & Analytics',h:()=>{const days=[...Array(14)].map((_,i)=>day
 <div class="g2"><div class="card pad"><div class="ch"><h3>Daily attendance rate</h3></div><div class="cv"><canvas id="cr" role="img" aria-label="Daily rate"></canvas></div></div><div class="card pad"><div class="ch"><h3>By department</h3></div><div class="cv"><canvas id="cdp" role="img" aria-label="Department rates"></canvas></div></div></div>
 <div class="card"><div class="ch pad" style="margin:0;padding-bottom:6px"><h3>Students below 75%</h3></div>${risk.length?`<div class="tw"><table><thead><tr><th>Student</th><th>Department</th><th>Rate</th></tr></thead><tbody>${risk.map(s=>`<tr><td><div class="who">${av(s)}<div><b>${esc(s.name)}</b><small>${s.id}</small></div></div></td><td>${s.dept}</td><td>${chip('absent').replace('Absent',stuRate(s.id)+'%')}</td></tr>`).join('')}</tbody></table></div>`:empty('check','No students at risk','Everyone is at or above 75% attendance.')}</div>`},
 i:()=>{const o=[...Array(14)].map((_,i)=>13-i+1),l=o.map(x=>{const d=new Date();d.setDate(d.getDate()-x);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})});
- chart('cr',{type:'line',data:{labels:l,datasets:[{label:'Rate %',data:o.map(x=>+dayRate(x).toFixed(1)),borderColor:'#8BCB9B',backgroundColor:'rgba(139,203,155,.1)',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100},x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
- chart('cdp',{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(dp),backgroundColor:'#5EAA7B',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{min:0,max:100},y:{grid:{display:false}}},plugins:{legend:{display:false}}}})}},
+ chart('cr',{type:'line',data:{labels:l,datasets:[{label:'Attendance %',data:o.map(x=>+dayRate(x).toFixed(1)),borderColor:'#8BCB9B',backgroundColor:'rgba(139,203,155,.1)',fill:true,tension:.3,pointRadius:2},{label:'75% minimum',data:o.map(()=>75),borderColor:'#E5534B',borderDash:[6,5],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100},x:{grid:{display:false}}},plugins:{legend:{...leg,position:'top',align:'end'}}}});
+ chart('cdp',{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(dp),backgroundColor:DEPTS.map(d=>dp(d)<75?'#E5534B':'#5EAA7B'),borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{min:0,max:100},y:{grid:{display:false}}},plugins:{legend:{display:false}}}})}},
 settings:{t:'Settings',h:()=>{const s=S.settings;return`<div class="ph"><div><h1>Settings</h1><p>Attendance rules and recognition behaviour.</p></div></div><div class="card pad" style="max-width:760px">
 <div class="set"><label for="o">Institution<small>Shown on the dashboard.</small></label><input class="fi" id="o" value="${esc(s.org)}"></div>
 <div class="set"><label for="st">Session start time<small>Check-ins after the grace period are late.</small></label><input class="fi" id="st" type="time" value="${s.start}" style="width:140px"></div>
 <div class="set"><label for="gr">Grace period (minutes)</label><input class="fi" id="gr" type="number" min="0" max="60" value="${s.grace}" style="width:100px"></div>
 <div class="set"><label for="conf">Match strictness<small>Maximum face distance. Lower is stricter; 0.5 is recommended.</small></label><div style="display:flex;gap:12px;align-items:center"><input id="conf" type="range" min="0.3" max="0.7" step="0.05" value="${s.dist}" style="flex:1;accent-color:var(--ac2)"><b id="confv">${s.dist}</b></div></div>
 <div class="set"><span id="nl">Notifications<small>Create an alert for each check-in.</small></span><button class="sw2" id="nsw" role="switch" aria-labelledby="nl" aria-checked="${s.notif}" data-act="nsw"></button></div>
-<div class="set"><span>Demo data<small>Restore the original students and records.</small></span><div><button class="btn dng" data-act="reset">${ic('undo',16)}Reset demo data</button></div></div>
-<div style="padding-top:16px;display:flex;justify-content:flex-end"><button class="btn pri" data-act="saveSet">Save changes</button></div></div>`}}};
+<div class="set adm"><span>Demo data<small>Restore the original students and records.</small></span><div><button class="btn dng" data-act="reset">${ic('undo',16)}Reset demo data</button></div></div>
+<div style="padding-top:16px;display:flex;justify-content:flex-end"><button class="btn pri" data-act="saveSet">Save changes</button></div></div>${teamH()}`}}};
 const dp=d=>{const l=S.students.filter(s=>s.dept===d);return l.length?Math.round(l.reduce((a,s)=>a+stuRate(s.id),0)/l.length):0};
 function lstatsH(){const n=S.students.length,m=S.students.filter(s=>todayRec(s.id)).length;return`<div class="ch" style="margin:0"><span class="mu">Checked in <b style="color:var(--tx)">${m} / ${n}</b></span><span class="mu">Strictness <b style="color:var(--tx)">${S.settings.dist}</b></span></div><div class="bar"><i style="width:${n?m/n*100:0}%"></i></div>`}
 function sideH(){const un=S.students.filter(s=>!todayRec(s.id));
@@ -333,7 +370,7 @@ function sideH(){const un=S.students.filter(s=>!todayRec(s.id));
 <div class="card pad"><div class="ch"><h3>Engine</h3></div><div class="kv"><span>Detector</span><span>Tiny Face Detector</span></div><div class="kv"><span>Recognition</span><span>128-d face signature</span></div><div class="kv"><span>Confirmation</span><span>3 consecutive frames</span></div><div class="kv"><span>Stored data</span><span>Signatures only, no photos</span></div></div>
 <div class="card pad"><div class="ch"><h3>Awaiting check-in</h3><span class="mu">${un.length}</span></div>${un.length?un.slice(0,6).map(s=>`<div class="li">${av(s)}<div class="grow"><b style="font-weight:500">${esc(s.name)}</b><small>${s.id}</small></div><button class="btn sm" data-act="mark" data-id="${s.id}">Mark present</button></div>`).join(''):empty('check','Everyone is checked in','').replace('class="empty"','class="empty sm"')}</div>`}
 function fS(){const q=F.sq.toLowerCase();return S.students.filter(s=>(!q||(s.name+s.id+s.email).toLowerCase().includes(q))&&(!F.sdept||s.dept===F.sdept))}
-function sBody(){const l=fS();$('#sbody').innerHTML=l.length?`<table><thead><tr><th>Student</th><th>ID</th><th>Department</th><th>Year</th><th>Attendance</th><th>Face ID</th><th>Today</th><th style="text-align:right">Actions</th></tr></thead><tbody>${l.map(s=>{const t=todayRec(s.id),r=stuRate(s.id);return`<tr><td><div class="who">${av(s)}<div><b>${esc(s.name)}</b><small>${esc(s.email)}</small></div></div></td><td class="mono">${s.id}</td><td>${s.dept}</td><td>Year ${s.year}</td><td style="min-width:120px"><span>${r}%</span><div class="bar" style="margin-top:5px;width:80px"><i style="width:${r}%;background:${r<75?'var(--abs)':'var(--ac2)'}"></i></div></td><td>${s.desc&&s.desc.length?'<span class="chip present">Enrolled</span>':'<span class="chip none">Not enrolled</span>'}</td><td>${chip(t?t.status:'none')}</td><td style="text-align:right"><button class="btn sm" data-act="enroll" data-id="${s.id}">${s.desc&&s.desc.length?'Re-enroll':'Enroll face'}</button> ${t?'':`<button class="btn sm" data-act="mark" data-id="${s.id}">Mark present</button> `}<button class="icb dng" style="display:inline-grid;color:var(--abs)" data-act="del" data-id="${s.id}" aria-label="Delete ${esc(s.name)}">${ic('trash',16)}</button></td></tr>`}).join('')}</tbody></table>`:empty('users','No students found','Try a different search or department.',`<button class="btn" data-act="clearS">Clear filters</button>`);
+function sBody(){const l=fS();$('#sbody').innerHTML=l.length?`<table><thead><tr><th>Student</th><th>ID</th><th>Department</th><th>Year</th><th>Attendance</th><th>Face ID</th><th>Today</th><th style="text-align:right">Actions</th></tr></thead><tbody>${l.map(s=>{const t=todayRec(s.id),r=stuRate(s.id);return`<tr><td><div class="who">${av(s)}<div><b>${esc(s.name)}</b><small>${esc(s.email)}</small></div></div></td><td class="mono">${s.id}</td><td>${s.dept}</td><td>Year ${s.year}</td><td style="min-width:120px"><span>${r}%</span><div class="bar" style="margin-top:5px;width:80px"><i style="width:${r}%;background:${r<75?'var(--abs)':'var(--ac2)'}"></i></div></td><td>${s.desc&&s.desc.length?'<span class="chip present">Enrolled</span>':'<span class="chip none">Not enrolled</span>'}</td><td>${chip(t?t.status:'none')}</td><td style="text-align:right"><button class="btn sm" data-act="enroll" data-id="${s.id}">${s.desc&&s.desc.length?'Re-enroll':'Enroll face'}</button> ${t?'':`<button class="btn sm" data-act="mark" data-id="${s.id}">Mark present</button> `}<button class="icb dng adm" style="display:inline-grid;color:var(--abs)" data-act="del" data-id="${s.id}" aria-label="Delete ${esc(s.name)}">${ic('trash',16)}</button></td></tr>`}).join('')}</tbody></table>`:empty('users','No students found','Try a different search or department.',`<button class="btn" data-act="clearS">Clear filters</button>`);
  $('#scount').textContent=`${l.length} of ${S.students.length} students`}
 function fR(){const q=F.rq.toLowerCase();return S.records.filter(r=>{const s=sById(r.sid);return s&&(!q||(s.name+s.id).toLowerCase().includes(q))&&(!F.rfrom||r.date>=F.rfrom)&&(!F.rto||r.date<=F.rto)&&(!F.rstat||r.status===F.rstat)}).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)}
 function rBody(){const l=fR(),sh=l.slice(0,150);$('#rbody').innerHTML=l.length?`<table><thead><tr><th>Student</th><th>Date</th><th>Time</th><th>Status</th><th>Method</th></tr></thead><tbody>${sh.map(r=>{const s=sById(r.sid);return`<tr><td><div class="who">${av(s)}<div><b>${esc(s.name)}</b><small>${s.id}</small></div></div></td><td>${new Date(r.date+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td><td class="mono">${r.time}</td><td>${chip(r.status)}</td><td class="mu">${r.method}</td></tr>`}).join('')}</tbody></table>`:empty('list','No records match','Widen the date range or clear the filters.',`<button class="btn" data-act="clearR">Clear filters</button>`);
@@ -382,26 +419,46 @@ document.addEventListener('click',e=>{
  export(){exportRec()},
  exportRep(){csv([['Student ID','Name','Department','Year','Attendance %','Present','Late','Absent'],...S.students.map(s=>{const r=S.records.filter(x=>x.sid===s.id&&x.date!==TODAY());return[s.id,s.name,s.dept,s.year,stuRate(s.id),...['present','late','absent'].map(k=>r.filter(x=>x.status===k).length)]})],'attendance-report.csv')},
  mark(){if(mark(id,'Manual')){toast(`${sById(id).name} marked present`);cur==='live'||cur==='dashboard'?refresh():sBody();bell()}},
- del(){const s=sById(id);if(confirm(`Delete ${s.name} and their attendance records?`)){S.students=S.students.filter(x=>x.id!==id);S.records=S.records.filter(x=>x.sid!==id);save();sBody();toast(`${s.name} removed`)}},
+ del(){if(!isAdmin())return;const s=sById(id);if(confirm(`Delete ${s.name} and their attendance records?`)){S.students=S.students.filter(x=>x.id!==id);S.records=S.records.filter(x=>x.sid!==id);save();sBody();toast(`${s.name} removed`)}},
  clearS(){F.sq='';F.sdept='';render()},clearR(){Object.assign(F,{rq:'',rfrom:'',rto:'',rstat:''});render()},
- nsw(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')},
+ logout(){logout()},tab(){setMode(id)},eye(){const p=$('#ap');p.type=p.type==='password'?'text':'password'},fill(){setMode('in');$('#ae').value='akshay@gmail.com';$('#ap').value='123'},udel(){if(!isAdmin())return;const u=U.find(x=>x.email===id);if(u&&u.email!==me.email&&confirm(`Remove ${u.name}?`)){U=U.filter(x=>x!==u);saveU();render();toast(`${u.name} removed`)}},nsw(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')},
  saveSet(){S.settings={org:$('#o').value.trim()||S.settings.org,start:$('#st').value||'09:00',grace:Math.max(0,+$('#gr').value||0),dist:+$('#conf').value,notif:$('#nsw').getAttribute('aria-checked')==='true'};save();toast('Settings saved')},
- reset(){if(confirm('Reset all data to the demo set?')){localStorage.removeItem(KEY);S=fresh();log=[];stopScan();bell();render();toast('Demo data restored')}},
+ reset(){if(!isAdmin())return;if(confirm('Reset all data to the demo set?')){localStorage.removeItem(KEY);S=fresh();log=[];stopScan();bell();render();toast('Demo data restored')}},
  sres(){F.sq=sById(id).name;$('#gs').value='';go('students')}};A[a]&&A[a]()});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
  if(i==='gs'){const q=t.value.trim().toLowerCase(),m=$('#gsm'),l=q?S.students.filter(s=>(s.name+s.id).toLowerCase().includes(q)).slice(0,6):[];m.hidden=!q;m.innerHTML=l.length?l.map(s=>`<button class="mi" data-act="sres" data-id="${s.id}">${av(s)}<span>${esc(s.name)}<small class="mu" style="display:block">${s.id} · ${s.dept}</small></span></button>`).join(''):empty('search','No matches','Check the name or ID.').replace('class="empty"','class="empty sm"')}
  else if(i==='sq'){F.sq=t.value;sBody()}else if(i==='sdept'){F.sdept=t.value;sBody()}
- else if(['rq','rfrom','rto','rstat'].includes(i)){F[i]=t.value;rBody()}else if(i==='conf')$('#confv').textContent=t.value});
+ else if(['rq','rfrom','rto','rstat'].includes(i)){F[i]=t.value;rBody()}else if(i==='conf')$('#confv').textContent=t.value;else if(t.dataset.ur){const u=U.find(x=>x.email===t.dataset.ur);if(u.role==='admin'&&t.value!=='admin'&&U.filter(x=>x.role==='admin').length<2){t.value='admin';return toast('At least one admin is required','err')}u.role=t.value;saveU();toast(`${u.name} is now ${t.value==='admin'?'an admin':'staff'}`)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('#ov'))closeModal();closeAll();$('#app').classList.remove('open')}
  if((e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('#gs').focus()}
  if(e.key==='Enter'&&e.target.id==='gs'&&e.target.value.trim()){F.sq=e.target.value.trim();e.target.value='';closeAll();go('students')}
  if(e.key==='Tab'&&$('#ov')){const f=$$('#ov button:not([disabled]),#ov input,#ov select'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* ---------- auth & roles (frontend demo only) ---------- */
+const UK='presence.users',SK='presence.session';let me=null,U=[];
+const isAdmin=()=>!!me&&me.role==='admin',ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(),saveU=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}};
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('presence:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'presence:'+p)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}}
+const teamH=()=>isAdmin()?`<div class="card pad" style="max-width:760px;margin-top:14px"><div class="ch"><h3>Team & access</h3><span class="mu">${U.length} accounts</span></div><div class="tw"><table><thead><tr><th>User</th><th>Role</th><th style="text-align:right">Actions</th></tr></thead><tbody>${U.map(u=>`<tr><td><div class="who"><span class="av" style="--h:${hue(u.email)}">${ini(u.name)}</span><div><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div></div></td><td><select class="fi" data-ur="${esc(u.email)}" ${u.email===me.email?'disabled':''} aria-label="Role for ${esc(u.name)}"><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option><option value="staff" ${u.role==='staff'?'selected':''}>Staff</option></select></td><td style="text-align:right">${u.email===me.email?'<span class="mu">You</span>':`<button class="btn sm dng" data-act="udel" data-id="${esc(u.email)}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div></div>`:'';
+function setMode(m){$('.acard').dataset.m=m;$$('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===m));$('#at').textContent=m==='in'?'Welcome back':'Create your account';$('#as').textContent=m==='in'?'Sign in to manage attendance.':'New accounts get Staff access. An admin can change roles later.';$('#asub').textContent=m==='in'?'Sign in':'Create account';$('#ap').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent='';$(m==='in'?'#ae':'#an').focus()}
+function showAuth(){me=null;$('#app').hidden=true;$('#auth').hidden=false;$('#ap').value='';setMode('in')}
+function enter(u){me=u;$('#auth').hidden=true;$('#app').hidden=false;$('#pav').textContent=ini(u.name);$('#pav').style.setProperty('--h',hue(u.email));$('#pnm').textContent=u.name;$('#prl').textContent=(u.role==='admin'?'Administrator':'Staff')+' · '+u.email;document.body.dataset.role=u.role;
+ bell();const h=location.hash.slice(1);cur=V[h]&&(h!=='settings'||true)?h:'dashboard';render()}
+function login(u,rem){sessionStorage.removeItem(SK);localStorage.removeItem(SK);(rem?localStorage:sessionStorage).setItem(SK,u.email);enter(u);toast(`Welcome, ${u.name.split(' ')[0]}`)}
+function logout(){sessionStorage.removeItem(SK);localStorage.removeItem(SK);if(scanning)stopScan();if(stream)toggleCam();closeAll();showAuth();toast('Signed out')}
+async function initAuth(){try{U=JSON.parse(localStorage.getItem(UK))}catch(e){}
+ if(!Array.isArray(U)||!U.length){U=[{name:'Akshay',email:'akshay@gmail.com',pass:await hash('123'),role:'admin',created:TODAY()}];saveU()}
+ const e=sessionStorage.getItem(SK)||localStorage.getItem(SK),u=U.find(x=>x.email===e);u?enter(u):showAuth()}
+document.addEventListener('submit',async e=>{if(e.target.id!=='af')return;e.preventDefault();
+ const up=$('.acard').dataset.m==='up',em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value,er=$('#aerr'),fail=m=>{er.textContent=m};
+ if(!/^\S+@\S+\.\S+$/.test(em))return fail('Enter a valid email address.');if(!pw)return fail('Enter your password.');
+ if(up){const n=$('#an').value.trim();if(n.length<2)return fail('Enter your full name.');if(pw.length<6)return fail('Use at least 6 characters for the password.');if(pw!==$('#ac').value)return fail('Passwords do not match.');if(U.some(u=>u.email===em))return fail('An account with this email already exists. Sign in instead.');
+  const u={name:n,email:em,pass:await hash(pw),role:'staff',created:TODAY()};U.push(u);saveU();login(u,true)}
+ else{const u=U.find(x=>x.email===em);if(!u||u.pass!==await hash(pw))return fail('Incorrect email or password.');login(u,$('#ar').checked)}});
 /* ---------- init ---------- */
 $('#logo').innerHTML=ic('scan',17);$('#srI').innerHTML=ic('search',16);$('#colic').innerHTML=ic('panel');$('#mbtn').innerHTML=ic('menu');
-$('#m1').innerHTML=ic('set',16)+'Settings';$('#m2').innerHTML=ic('dl',16)+'Export records';$('#m3').innerHTML=ic('undo',16)+'Reset demo data';
+$('#m1').innerHTML=ic('set',16)+'Settings';$('#m2').innerHTML=ic('dl',16)+'Export records';$('#m3').innerHTML=ic('undo',16)+'Reset demo data';$('#m4').innerHTML=ic('out',16)+'Sign out';$('[data-act=eye]').innerHTML=ic('eye');
 $('#nav').innerHTML=[['dashboard','grid','Dashboard'],['live','cam','Live Attendance'],['students','users','Students'],['records','list','Attendance Records'],['reports','chart','Reports & Analytics'],['settings','set','Settings']].map(n=>`<button class="ni" data-go="${n[0]}">${ic(n[1])}<span class="lbl">${n[2]}</span></button>`).join('');
-bell();const h=location.hash.slice(1);if(V[h])cur=h;render();
+$('#alogo').innerHTML=ic('scan',17);initAuth();
 </script>
 </body>
 </html>
